@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Word Checker Pro</title>
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-dark: #5a67d8;
+      --secondary: #764ba2;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1a202c;
+      --text-light: #718096;
+      --border: #e2e8f0;
+    }
+
+    .dark-mode {
+      --bg: #1a202c;
+      --card: #2d3748;
+      --text: #f7fafc;
+      --text-light: #a0aec0;
+      --border: #4a5568;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 20px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.3s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: background 0.3s;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    /* Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Form Elements */
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .input-group input[type="text"],
+    .input-group input[type="number"],
+    .input-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--card);
+      color: var(--text);
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .checkbox-group label {
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Status */
+    .status {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status.loading {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status.info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .dark-mode .status.loading {
+      background: #78350f;
+      color: #fef3c7;
+    }
+
+    .dark-mode .status.success {
+      background: #065f46;
+      color: #d1fae5;
+    }
+
+    .dark-mode .status.error {
+      background: #991b1b;
+      color: #fee2e2;
+    }
+
+    .dark-mode .status.info {
+      background: #1e40af;
+      color: #dbeafe;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+
+    /* Results */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .results-count {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .results-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      padding: 8px 12px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .results-list {
+      max-height: 500px;
+      overflow-y: auto;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      padding: 16px;
+    }
+
+    .word-item {
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .word-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .word-length {
+      font-size: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    .highlight-start {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .highlight-end {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Loader */
+    .loader {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(0,0,0,0.1);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      transform: scale(0.9);
+      transition: transform 0.3s;
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1);
+    }
+
+    .modal h2 {
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-light);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+      background: var(--border);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-light);
+      transition: all 0.3s;
+    }
+
+    .tab.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* History */
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .history-query {
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .history-count {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Hidden */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    /* Copy notification */
+    .copy-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text);
+      color: var(--card);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: transform 0.3s;
+      z-index: 1001;
+    }
+
+    .copy-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="container">
+    <div class="header">
+      <h1>🔍 Word Checker Pro</h1>
+      <div class="header-controls">
+        <button class="icon-btn" id="darkModeBtn" title="Toggle Dark Mode">🌙</button>
+        <button class="icon-btn" id="helpBtn" title="Help">❓</button>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div id="statusBox" class="status info">
+      <div class="loader"></div>
+      <div>
+        <strong>Loading word list...</strong>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Tabs -->
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="basic">Basic Search</button>
+        <button class="tab" data-tab="advanced">Advanced Search</button>
+        <button class="tab" data-tab="pattern">Pattern/Regex</button>
+      </div>
+
+      <!-- Basic Search -->
+      <div class="tab-content active" id="tab-basic">
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="startWord">🟢 Must Start With:</label>
+            <input type="text" id="startWord" placeholder="e.g., un, pre, anti">
+          </div>
+          <div class="input-group">
+            <label for="endWord">🔵 Must End With:</label>
+            <input type="text" id="endWord" placeholder="e.g., ing, tion, ly">
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="containsWord">🟡 Must Contain:</label>
+          <input type="text" id="containsWord" placeholder="e.g., ough, tion">
+        </div>
+      </div>
+
+      <!-- Advanced Search -->
+      <div class="tab-content" id="tab-advanced">
+        <div class="grid-3">
+          <div class="input-group">
+            <label for="minLength">Min Length:</label>
+            <input type="number" id="minLength" min="1" value="" placeholder="e.g., 5">
+          </div>
+          <div class="input-group">
+            <label for="maxLength">Max Length:</label>
+            <input type="number" id="maxLength" min="1" value="" placeholder="e.g., 10">
+          </div>
+          <div class="input-group">
+            <label for="exactLength">Exact Length:</label>
+            <input type="number" id="exactLength" min="1" value="" placeholder="e.g., 7">
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="excludeLetters">Exclude Letters (comma-separated):</label>
+          <input type="text" id="excludeLetters" placeholder="e.g., x, z, q">
+        </div>
+        <div class="input-group">
+          <label for="mustContainLetters">Must Contain All Letters (comma-separated):</label>
+          <input type="text" id="mustContainLetters" placeholder="e.g., a, e, i">
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="uniqueLetters">
+          <label for="uniqueLetters">Only unique letters (no repeating)</label>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="palindromeOnly">
+          <label for="palindromeOnly">Palindromes only</label>
+        </div>
+      </div>
+
+      <!-- Pattern/Regex Search -->
+      <div class="tab-content" id="tab-pattern">
+        <div class="input-group">
+          <label for="wildcardPattern">Wildcard Pattern:</label>
+          <input type="text" id="wildcardPattern" placeholder="e.g., c?t (cat, cot, cut) or c*t (cart, coat)">
+          <small style="color: var(--text-light); font-size: 12px; margin-top: 4px; display: block;">
+            Use ? for single character, * for multiple characters
+          </small>
+        </div>
+        <div class="input-group">
+          <label for="regexPattern">Regular Expression:</label>
+          <input type="text" id="regexPattern" placeholder="e.g., ^[aeiou].*[aeiou]$">
+          <small style="color: var(--text-light); font-size: 12px; margin-top: 4px; display: block;">
+            Standard JavaScript regex syntax
+          </small>
+        </div>
+      </div>
+
+      <!-- Search Buttons -->
+      <div style="margin-top: 20px;">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="searchBtn">
+            🔍 Search Words
+          </button>
+          <button class="btn btn-secondary" id="clearBtn">
+            🗑️ Clear All
+          </button>
+          <button class="btn btn-secondary" id="randomBtn">
+            🎲 Random Word
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="resultsSection" class="card hidden">
+      <div class="results-header">
+        <div class="results-count" id="resultsCount">0 Results</div>
+        <div class="results-controls">
+          <select class="sort-select" id="sortSelect">
+            <option value="alpha">A-Z</option>
+            <option value="alpha-desc">Z-A</option>
+            <option value="length">Shortest First</option>
+            <option value="length-desc">Longest First</option>
+            <option value="random">Random</option>
+          </select>
+          <button class="btn btn-success" id="copyBtn">📋 Copy All</button>
+          <button class="btn btn-secondary" id="downloadBtn">💾 Download</button>
+          <button class="btn btn-secondary" id="toggleViewBtn">📋 List View</button>
+        </div>
+      </div>
+      <div class="results-list" id="resultsList">
+        <div class="results-grid" id="resultsGrid"></div>
+      </div>
+    </div>
+
+    <!-- Search History -->
+    <div class="card">
+      <div class="card-title">📜 Search History</div>
+      <div id="historyList">
+        <p style="color: var(--text-light); font-size: 14px;">No searches yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-overlay" id="helpModal">
+    <div class="modal">
+      <h2>📖 How to Use</h2>
+      <div style="margin-bottom: 20px;">
+        <h3 style="margin-bottom: 10px; color: var(--primary);">Basic Search</h3>
+        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-light);">
+          <li><strong>Start With:</strong> Find words beginning with specific letters</li>
+          <li><strong>End With:</strong> Find words ending with specific letters</li>
+          <li><strong>Contains:</strong> Find words containing a substring</li>
+        </ul>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <h3 style="margin-bottom: 10px; color: var(--primary);">Advanced Search</h3>
+        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-light);">
+          <li><strong>Length filters:</strong> Set min, max, or exact word length</li>
+          <li><strong>Exclude letters:</strong> Remove words containing specific letters</li>
+          <li><strong>Must contain:</strong> Require all specified letters</li>
+          <li><strong>Unique letters:</strong> Only words with no repeating letters</li>
+          <li><strong>Palindromes:</strong> Words that read the same backwards</li>
+        </ul>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <h3 style="margin-bottom: 10px; color: var(--primary);">Pattern Search</h3>
+        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-light);">
+          <li><strong>Wildcards:</strong> Use ? for single char, * for multiple</li>
+          <li><strong>Regex:</strong> Full JavaScript regular expression support</li>
+        </ul>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="closeModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="copy-toast" id="copyToast">✓ Copied to clipboard!</div>
+
+  <script>
+    // ==================== CONFIGURATION ====================
+    const WORD_LIST_URL = 'https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt';
+    
+    // ==================== STATE ====================
+    let allWords = [];
+    let currentResults = [];
+    let searchHistory = [];
+    let isGridView = true;
+    let isLoading = false;
+
+    // ==================== DOM ELEMENTS ====================
+    const elements = {
+      // Status
+      statusBox: document.getElementById('statusBox'),
+      progressBar: document.getElementById('progressBar'),
+      
+      // Basic inputs
+      startWord: document.getElementById('startWord'),
+      endWord: document.getElementById('endWord'),
+      containsWord: document.getElementById('containsWord'),
+      
+      // Advanced inputs
+      minLength: document.getElementById('minLength'),
+      maxLength: document.getElementById('maxLength'),
+      exactLength: document.getElementById('exactLength'),
+      excludeLetters: document.getElementById('excludeLetters'),
+      mustContainLetters: document.getElementById('mustContainLetters'),
+      uniqueLetters: document.getElementById('uniqueLetters'),
+      palindromeOnly: document.getElementById('palindromeOnly'),
+      
+      // Pattern inputs
+      wildcardPattern: document.getElementById('wildcardPattern'),
+      regexPattern: document.getElementById('regexPattern'),
+      
+      // Buttons
+      searchBtn: document.getElementById('searchBtn'),
+      clearBtn: document.getElementById('clearBtn'),
+      randomBtn: document.getElementById('randomBtn'),
+      copyBtn: document.getElementById('copyBtn'),
+      downloadBtn: document.getElementById('downloadBtn'),
+      toggleViewBtn: document.getElementById('toggleViewBtn'),
+      darkModeBtn: document.getElementById('darkModeBtn'),
+      helpBtn: document.getElementById('helpBtn'),
+      
+      // Results
+      resultsSection: document.getElementById('resultsSection'),
+      resultsCount: document.getElementById('resultsCount'),
+      resultsGrid: document.getElementById('resultsGrid'),
+      sortSelect: document.getElementById('sortSelect'),
+      
+      // Other
+      historyList: document.getElementById('historyList'),
+      helpModal: document.getElementById('helpModal'),
+      copyToast: document.getElementById('copyToast')
+    };
+
+    // ==================== INITIALIZATION ====================
+    async function init() {
+      setupEventListeners();
+      setupTabs();
+      loadDarkModePreference();
+      await loadWords();
+    }
+
+    function setupEventListeners() {
+      elements.searchBtn.addEventListener('click', performSearch);
+      elements.clearBtn.addEventListener('click', clearAll);
+      elements.randomBtn.addEventListener('click', showRandomWord);
+      elements.copyBtn.addEventListener('click', copyResults);
+      elements.downloadBtn.addEventListener('click', downloadResults);
+      elements.toggleViewBtn.addEventListener('click', toggleView);
+      elements.darkModeBtn.addEventListener('click', toggleDarkMode);
+      elements.helpBtn.addEventListener('click', () => openModal());
+      elements.sortSelect.addEventListener('change', sortAndDisplayResults);
+      
+      // Enter key to search
+      document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') performSearch();
+        });
+      });
+
+      // Close modal on overlay click
+      elements.helpModal.addEventListener('click', (e) => {
+        if (e.target === elements.helpModal) closeModal();
+      });
+    }
+
+    function setupTabs() {
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        });
+      });
+    }
+
+    // ==================== WORD LOADING ====================
+    async function loadWords() {
+      if (isLoading) return;
+      isLoading = true;
+      
+      showStatus('loading', 'Downloading word list...');
+      
+      try {
+        // Simulate progress
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+          progress = Math.min(progress + Math.random() * 15, 90);
+          elements.progressBar.style.width = progress + '%';
+        }, 200);
+
+        const response = await fetch(WORD_LIST_URL);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        
+        const text = await response.text();
+        allWords = text.split(/\r?\n/).filter(w => w.trim().length > 0);
+        
+        clearInterval(progressInterval);
+        elements.progressBar.style.width = '100%';
+        
+        showStatus('success', `✓ Loaded ${allWords.length.toLocaleString()} words!`);
+        isLoading = false;
+        
+      } catch (error) {
+        showStatus('error', `✗ Error: ${error.message}`);
+        isLoading = false;
+      }
+    }
+
+    // ==================== SEARCH FUNCTIONS ====================
+    function performSearch() {
+      if (allWords.length === 0) {
+        showStatus('error', 'Word list not loaded yet. Please wait...');
+        return;
+      }
+
+      const criteria = gatherCriteria();
+      
+      if (!hasAnyCriteria(criteria)) {
+        showStatus('error', '⚠ Please enter at least one search criterion.');
+        return;
+      }
+
+      showStatus('loading', 'Searching...');
+      elements.searchBtn.disabled = true;
+
+      // Use setTimeout to prevent UI freeze
+      setTimeout(() => {
+        const startTime = performance.now();
+        currentResults = filterWords(criteria);
+        const endTime = performance.now();
+
+        displayResults(currentResults, criteria, endTime - startTime);
+        addToHistory(criteria, currentResults.length);
+        
+        elements.searchBtn.disabled = false;
+      }, 10);
+    }
+
+    function gatherCriteria() {
+      return {
+        startsWith: elements.startWord.value.trim().toLowerCase(),
+        endsWith: elements.endWord.value.trim().toLowerCase(),
+        contains: elements.containsWord.value.trim().toLowerCase(),
+        minLength: parseInt(elements.minLength.value) || null,
+        maxLength: parseInt(elements.maxLength.value) || null,
+        exactLength: parseInt(elements.exactLength.value) || null,
+        excludeLetters: elements.excludeLetters.value.split(',').map(l => l.trim().toLowerCase()).filter(Boolean),
+        mustContainLetters: elements.mustContainLetters.value.split(',').map(l => l.trim().toLowerCase()).filter(Boolean),
+        uniqueLettersOnly: elements.uniqueLetters.checked,
+        palindromeOnly: elements.palindromeOnly.checked,
+        wildcardPattern: elements.wildcardPattern.value.trim().toLowerCase(),
+        regexPattern: elements.regexPattern.value.trim()
+      };
+    }
+
+    function hasAnyCriteria(c) {
+      return c.startsWith || c.endsWith || c.contains || 
+             c.minLength || c.maxLength || c.exactLength ||
+             c.excludeLetters.length > 0 || c.mustContainLetters.length > 0 ||
+             c.uniqueLettersOnly || c.palindromeOnly ||
+             c.wildcardPattern || c.regexPattern;
+    }
+
+    function filterWords(criteria) {
+      let wildcardRegex = null;
+      let customRegex = null;
+
+      // Prepare wildcard pattern
+      if (criteria.wildcardPattern) {
+        const pattern = criteria.wildcardPattern
+          .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+          .replace(/\?/g, '.')
+          .replace(/\*/g, '.*');
+        wildcardRegex = new RegExp('^' + pattern + '$', 'i');
+      }
+
+      // Prepare custom regex
+      if (criteria.regexPattern) {
+        try {
+          customRegex = new RegExp(criteria.regexPattern, 'i');
+        } catch (e) {
+          showStatus('error', `Invalid regex: ${e.message}`);
+          return [];
+        }
+      }
+
+      return allWords.filter(word => {
+        const w = word.toLowerCase();
+
+        // Basic filters
+        if (criteria.startsWith && !w.startsWith(criteria.startsWith)) return false;
+        if (criteria.endsWith && !w.endsWith(criteria.endsWith)) return false;
+        if (criteria.contains && !w.includes(criteria.contains)) return false;
+
+        // Length filters
+        if (criteria.exactLength && w.length !== criteria.exactLength) return false;
+        if (criteria.minLength && w.length < criteria.minLength) return false;
+        if (criteria.maxLength && w.length > criteria.maxLength) return false;
+
+        // Exclude letters
+        if (criteria.excludeLetters.length > 0) {
+          for (const letter of criteria.excludeLetters) {
+            if (w.includes(letter)) return false;
+          }
+        }
+
+        // Must contain all letters
+        if (criteria.mustContainLetters.length > 0) {
+          for (const letter of criteria.mustContainLetters) {
+            if (!w.includes(letter)) return false;
+          }
+        }
+
+        // Unique letters only
+        if (criteria.uniqueLettersOnly) {
+          if (new Set(w).size !== w.length) return false;
+        }
+
+        // Palindrome
+        if (criteria.palindromeOnly) {
+          if (w !== w.split('').reverse().join('')) return false;
+        }
+
+        // Wildcard pattern
+        if (wildcardRegex && !wildcardRegex.test(w)) return false;
+
+        // Custom regex
+        if (customRegex && !customRegex.test(w)) return false;
+
+        return true;
+      });
+    }
+
+    // ==================== DISPLAY FUNCTIONS ====================
+    function displayResults(results, criteria, searchTime) {
+      if (results.length === 0) {
+        showStatus('error', 'No matching words found.');
+        elements.resultsSection.classList.add('hidden');
+        return;
+      }
+
+      showStatus('success', `✓ Found ${results.length.toLocaleString()} words in ${searchTime.toFixed(1)}ms`);
+      elements.resultsSection.classList.remove('hidden');
+      sortAndDisplayResults();
+    }
+
+    function sortAndDisplayResults() {
+      const sortType = elements.sortSelect.value;
+      let sorted = [...currentResults];
+
+      switch (sortType) {
+        case 'alpha':
+          sorted.sort((a, b) => a.localeCompare(b));
+          break;
+        case 'alpha-desc':
+          sorted.sort((a, b) => b.localeCompare(a));
+          break;
+        case 'length':
+          sorted.sort((a, b) => a.length - b.length);
+          break;
+        case 'length-desc':
+          sorted.sort((a, b) => b.length - a.length);
+          break;
+        case 'random':
+          sorted.sort(() => Math.random() - 0.5);
+          break;
+      }
+
+      elements.resultsCount.textContent = `${sorted.length} Results`;
+
+      const startsWith = elements.startWord.value.trim().toLowerCase();
+      const endsWith = elements.endWord.value.trim().toLowerCase();
+
+      const html = sorted.slice(0, 1000).map(word => {
+        let displayWord = escapeHtml(word);
+        
+        // Highlight matches
+        if (startsWith && word.toLowerCase().startsWith(startsWith)) {
+          displayWord = `<span class="highlight-start">${displayWord.slice(0, startsWith.length)}</span>${displayWord.slice(startsWith.length)}`;
+        }
+        if (endsWith && word.toLowerCase().endsWith(endsWith)) {
+          const endIndex = displayWord.length - endsWith.length;
+          displayWord = displayWord.slice(0, endIndex) + `<span class="highlight-end">${displayWord.slice(endIndex)}</span>`;
+        }
+
+        return `
+          <div class="word-item" onclick="copyWord('${escapeHtml(word)}')" title="Click to copy">
+            <span>${displayWord}</span>
+            <span class="word-length">${word.length}</span>
+          </div>
+        `;
+      }).join('');
+
+      elements.resultsGrid.innerHTML = html;
+      
+      if (sorted.length > 1000) {
+        elements.resultsGrid.innerHTML += `<div style="padding: 20px; text-align: center; color: var(--text-light);">... and ${(sorted.length - 1000).toLocaleString()} more words</div>`;
+      }
+    }
+
+    // ==================== UTILITY FUNCTIONS ====================
+    function showStatus(type, message) {
+      elements.statusBox.className = `status ${type}`;
+      elements.statusBox.innerHTML = type === 'loading' 
+        ? `<div class="loader"></div><div>${message}</div>`
+        : `<div>${message}</div>`;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function clearAll() {
+      document.querySelectorAll('input[type="text"], input[type="number"]').forEach(i => i.value = '');
+      document.querySelectorAll('input[type="checkbox"]').forEach(i => i.checked = false);
+      elements.resultsSection.classList.add('hidden');
+      currentResults = [];
+      showStatus('info', 'All filters cleared.');
+    }
+
+    function showRandomWord() {
+      if (allWords.length === 0) return;
+      const randomWord = allWords[Math.floor(Math.random() * allWords.length)];
+      showToast(`🎲 Random word: ${randomWord}`);
+    }
+
+    function copyWord(word) {
+      navigator.clipboard.writeText(word);
+      showToast(`Copied: ${word}`);
+    }
+
+    function copyResults() {
+      if (currentResults.length === 0) return;
+      navigator.clipboard.writeText(currentResults.join('\n'));
+      showToast(`Copied ${currentResults.length} words!`);
+    }
+
+    function downloadResults() {
+      if (currentResults.length === 0) return;
+      const blob = new Blob([currentResults.join('\n')], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'word_results.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function toggleView() {
+      isGridView = !isGridView;
+      elements.resultsGrid.style.gridTemplateColumns = isGridView 
+        ? 'repeat(auto-fill, minmax(150px, 1fr))' 
+        : '1fr';
+      elements.toggleViewBtn.textContent = isGridView ? '📋 List View' : '📊 Grid View';
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      elements.darkModeBtn.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('darkMode', isDark);
+    }
+
+    function loadDarkModePreference() {
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark-mode');
+        elements.darkModeBtn.textContent = '☀️';
+      }
+    }
+
+    function addToHistory(criteria, count) {
+      const query = [];
+      if (criteria.startsWith) query.push(`starts: "${criteria.startsWith}"`);
+      if (criteria.endsWith) query.push(`ends: "${criteria.endsWith}"`);
+      if (criteria.contains) query.push(`contains: "${criteria.contains}"`);
+      if (criteria.wildcardPattern) query.push(`pattern: "${criteria.wildcardPattern}"`);
+      if (criteria.regexPattern) query.push(`regex: "${criteria.regexPattern}"`);
+      
+      if (query.length === 0) query.push('(advanced filters)');
+
+      const entry = { query: query.join(', '), count, time: new Date() };
+      searchHistory.unshift(entry);
+      searchHistory = searchHistory.slice(0, 10);
+      
+      updateHistoryDisplay();
+    }
+
+    function updateHistoryDisplay() {
+      elements.historyList.innerHTML = searchHistory.map(h => `
+        <div class="history-item">
+          <span class="history-query">${escapeHtml(h.query)}</span>
+          <span class="history-count">${h.count.toLocaleString()} results</span>
+        </div>
+      `).join('');
+    }
+
+    function openModal() {
+      elements.helpModal.classList.add('active');
+    }
+
+    function closeModal() {
+      elements.helpModal.classList.remove('active');
+    }
+
+    function showToast(message) {
+      elements.copyToast.textContent = message;
+      elements.copyToast.classList.add('show');
+      setTimeout(() => elements.copyToast.classList.remove('show'), 2000);
+    }
+
+    // ==================== START ====================
+    init();
+  </script>
+</body>
+</html>
